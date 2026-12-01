@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  项目专用 Maven settings 模板
+  ------------------------------------------------------------------
+  用法：复制为 deploy/settings-local.xml 后按你的环境修改。
+
+    cp deploy/settings-local.xml.example deploy/settings-local.xml
+
+  该文件已在 .gitignore 中，真实的内网地址与本机路径不会进仓库。
+
+  解决的问题（只影响本项目构建）：
+    1. 全局 settings 的 <localRepository> 若是 Windows 形式（如 D:\path\to\repo），
+       在 WSL/Linux 下不是绝对路径，会被当成字面目录名写进项目目录；
+    2. 内网 Nexus 不可达时，Maven 会逐个 artifact 等 TCP 超时，构建像卡死。
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
+
+    <!-- 本地仓库的 Linux 形式路径；WSL 下可指向 /mnt/<盘符>/... 复用 Windows 侧仓库 -->
+    <localRepository>/mnt/d/service/maven/repository</localRepository>
+
+    <mirrors>
+        <!--
+          用可达镜像覆盖不可达的内网 Nexus。
+          id 必须与全局 settings 里那条 mirror 的 id 一致，才能覆盖它（Maven 合并时同 id 优先）。
+          下面按需替换 url：内网 Nexus、阿里云、或 Maven Central。
+        -->
+        <mirror>
+            <id>jxd-nexus-public</id>
+            <name>Replace with a reachable mirror</name>
+            <url>https://maven.aliyun.com/repository/public</url>
+            <mirrorOf>*</mirrorOf>
+        </mirror>
+    </mirrors>
+
+</settings>

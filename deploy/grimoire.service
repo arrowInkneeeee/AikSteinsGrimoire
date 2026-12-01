@@ -1,0 +1,30 @@
+[Unit]
+Description=AikSteinsGrimoire backend (Spring Boot)
+Documentation=file:/home/arrowinknee/AikSteinsGrimoire/README.md
+# 只依赖 network.target：WSL2 里 network-online.target 常不触发，写了会拖慢启动甚至卡住
+After=network.target redis-server.service
+Wants=network.target
+
+[Service]
+Type=simple
+User=arrowinknee
+Group=arrowinknee
+WorkingDirectory=/home/arrowinknee/AikSteinsGrimoire
+
+Environment=TZ=Asia/Shanghai
+Environment="JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8"
+
+# jar 名固定为 aik-steins-grimoire.jar（pom.xml 的 finalName），改版本号不影响这里
+ExecStart=/usr/bin/java -Xms256m -Xmx1024m -jar /home/arrowinknee/AikSteinsGrimoire/aik-steins-grimoire.jar
+
+# 异常退出自动拉起；SIGTERM(143) 属正常停止，不计入失败
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+
+LimitNOFILE=65535
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -28,7 +28,7 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/grimoire': {
-        target: 'http://localhost:18900',
+        target: 'http://localhost:9999',
         changeOrigin: true,
       },
     },

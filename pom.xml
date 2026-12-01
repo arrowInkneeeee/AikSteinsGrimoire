@@ -145,6 +145,7 @@
     </dependencies>
 
     <build>
+        <finalName>aik-steins-grimoire</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
@@ -152,6 +153,9 @@
                 <configuration>
                     <fork>true</fork>
                     <addResources>true</addResources>
+                    <!-- aspose-words 是 system scope，repackage 默认不会打进去，
+                         会导致 java -jar 运行时 NoClassDefFoundError: com/aspose/words/Node -->
+                    <includeSystemScope>true</includeSystemScope>
                 </configuration>
                 <executions>
                     <execution>
